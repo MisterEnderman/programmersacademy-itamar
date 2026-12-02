@@ -3,9 +3,9 @@ import os
 directory = input("Enter a directory path (leave empty for current directory): ")
 if directory == "": directory = "."
 
-files = [
-    f for f in os.listdir(directory)
-    if os.path.isfile(os.path.join(directory, f))
-]
+all_files = []
+for root, dirs, files in os.walk(directory):
+    for file in files:
+        all_files.append(os.path.join(root, file))
 
-print(f"File list: {files}")
+print(f"File list: {all_files}")
